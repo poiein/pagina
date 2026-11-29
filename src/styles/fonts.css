@@ -1,0 +1,26 @@
+/* Pagina · 自托管中文字体（OFL-1.1，可商用、可网页嵌入，用户无需安装字体）
+ * ------------------------------------------------------------
+ * 构建方式： python3 tools/build-fonts.py
+ * 许可证：   src/fonts/<家族>/LICENSE.txt，登记见根目录 LICENSES.md
+ *
+ * 角色分工（按需求指定）：
+ *   小说标题 / 章节标题 → 'Pagina Head' = 源流明體 丹版 SB 子集
+ *   正文 / 作者信息     → 'Pagina Body' = 思源宋体 SC（Noto Serif SC 400）子集
+ * 用户打开页面即加载内置字体，无需本地安装任何字体。
+ */
+@font-face {
+  font-family: 'Pagina Body';
+  src: url('../fonts/pagina-body/noto-serif-sc-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Pagina Head';
+  src: url('../fonts/pagina-head/genryumin2-tc-sb.woff2') format('woff2');
+  /* 单一静态面（源流明體 丹版 SB）覆盖 400–700请求，配合 font-synthesis:none 避免假粗 */
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: block;
+}

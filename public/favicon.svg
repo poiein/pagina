@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Pagina">
+  <!-- 自绘图标：柔和漫射底 + 代表“书页/排版”的两条文字线，无外部素材 -->
+  <rect width="32" height="32" rx="7" fill="#eef0ee" />
+  <rect x="6" y="6" width="20" height="20" rx="4" fill="#d5d8d5" />
+  <g stroke="#3c423f" stroke-width="1.6" stroke-linecap="round">
+    <line x1="10" y1="13" x2="22" y2="13" />
+    <line x1="10" y1="17.5" x2="18.5" y2="17.5" />
+  </g>
+</svg>

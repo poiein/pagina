@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f5f5f7" />
+    <meta name="description" content="Pagina：面向小说与社交媒体图文创作者的本地文字视觉排版工具，生成可直接发布的高清长图或分页图片。" />
+    <title>Pagina · 字字珠玑</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/src/fonts/pagina-body/noto-serif-sc-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/fonts/pagina-head/genryumin2-tc-sb.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <div class="app" data-view="edit">
+      <header class="app__header">
+        <p class="brand">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <span class="brand__name">Pagina</span>
+          <span class="brand__sub">字字珠玑</span>
+        </p>
+        <p class="brand__note">本地排版</p>
+      </header>
+
+      <nav class="mobile-tabs" role="tablist" aria-label="编辑与预览切换">
+        <button id="tabEdit" class="mobile-tab is-active" type="button" role="tab" aria-selected="true">编辑</button>
+        <button id="tabPreview" class="mobile-tab" type="button" role="tab" aria-selected="false">
+          预览<span id="previewCount" class="mobile-tab__badge"></span>
+        </button>
+      </nav>
+
+      <main class="layout">
+        <!-- 输入 -->
+        <section class="pane pane--input">
+          <h2 class="pane__title">作品信息</h2>
+          <div class="meta-grid">
+            <label class="field">
+              <span>小说标题</span>
+              <input id="workTitle" class="input" type="text" placeholder="例如：长安二月雨" autocomplete="off" />
+            </label>
+            <label class="field">
+              <span>作者</span>
+              <input id="author" class="input" type="text" placeholder="例如：顾青山" autocomplete="off" />
+            </label>
+          </div>
+
+          <h2 class="pane__title">正文</h2>
+          <div class="import-row">
+            <button id="btnImport" class="btn btn--import" type="button">导入文件</button>
+            <input
+              id="fileInput"
+              type="file"
+              accept=".txt,.md,.markdown,.docx,text/plain,text/markdown,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+              hidden
+            />
+          </div>
+          <div id="editorWrap" class="editor-wrap">
+            <textarea
+              id="input"
+              class="editor"
+              placeholder="把文章粘贴到这里，或导入 TXT / Markdown / DOCX……"
+              spellcheck="false"
+            ></textarea>
+            <div class="editor-drop" aria-hidden="true">松开，本地导入 TXT / Markdown / DOCX</div>
+          </div>
+          <div class="row">
+            <span id="charCount" class="muted">字数：0</span>
+            <span id="sourceInfo" class="muted"></span>
+          </div>
+        </section>
+
+        <!-- 版面 -->
+        <section class="pane pane--settings">
+          <h2 class="pane__title">输出形式</h2>
+          <div id="modes" class="chips"></div>
+
+          <h2 class="pane__title">正文字体</h2>
+          <div id="bodyFont" class="chips"></div>
+
+          <h2 class="pane__title">正文字号</h2>
+          <div id="density" class="chips"></div>
+
+          <h2 class="pane__title">行距</h2>
+          <div id="leading" class="chips"></div>
+
+          <h2 class="pane__title">底图</h2>
+          <div id="paper" class="chips chips--papers"></div>
+          <p class="muted hint" id="paperNote"></p>
+
+          <label class="field">
+            <span>清晰度</span>
+            <select id="ratio"></select>
+          </label>
+
+          <button id="btnDownload" class="btn btn--primary" type="button">下载长图图片</button>
+          <p id="warn" class="warn hidden"></p>
+        </section>
+
+        <!-- 预览（即导出图） -->
+        <section class="pane pane--preview">
+          <div class="preview__bar">
+            <h2 class="pane__title">导出预览</h2>
+          </div>
+          <div id="stage" class="stage"></div>
+          <button id="btnDownloadPreview" class="btn btn--primary btn--preview" type="button">下载长图图片</button>
+        </section>
+      </main>
+
+      <footer class="app__footer"><p id="status" class="muted" aria-live="polite">正在加载字体…</p></footer>
+
+      <div id="result" class="result hidden" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+        <div class="result__backdrop" data-close></div>
+        <div class="result__sheet">
+          <div class="result__head">
+            <h2 id="resultTitle" class="result__title">导出完成</h2>
+            <button id="resultClose" class="result__close" type="button" aria-label="关闭">×</button>
+          </div>
+          <div id="resultPreview" class="result__preview"><img id="resultImg" alt="导出的图片" /></div>
+          <p id="resultName" class="result__name"></p>
+          <p id="resultHint" class="result__hint"></p>
+          <div class="result__actions">
+            <button id="resultShare" class="btn btn--primary" type="button">保存 / 分享</button>
+            <a id="resultDownload" class="btn btn--ghost" download>下载文件</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

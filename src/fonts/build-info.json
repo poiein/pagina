@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "source": "genryu-font-master/otf/TC/GenRyuMin2TC-SB.otf",
+    "sourceName": "源流明體 丹版 SB / GenRyuMin2 TC SB v2.100",
+    "license": "OFL-1.1",
+    "charset": "common",
+    "codepoints": 7871
+  },
+  "body": {
+    "source": "@fontsource/noto-serif-sc 5.x woff2 子集合并（= Source Han Serif SC / 思源宋体 SC）",
+    "sourceName": "Noto Serif SC 400",
+    "license": "OFL-1.1",
+    "charset": "full",
+    "codepoints": 13091
+  },
+  "note": "子集化去除了 GPOS/GSUB 等排版表并按 OFL RFN 条款重命名内部字族，版权与许可证记录保留。"
+}

@@ -1,0 +1,34 @@
+# 依赖与构建产物
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# 本地环境与编辑器
+.env
+.env.*
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# 本地 QA 截图与 Qoder 发布元数据（不参与构建）
+.qa-*.png
+*.qoder.site
+
+# 日志与缓存
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# 产品需求文档（本地保留，不纳入构建相关产物）
+PRD1.md
+
+# 字体原始来源（GB 级，只作为 tools/build-fonts.py 的本地构建输入，不入库；
+# 入库的是产物子集 src/fonts/**/*.woff2，见 LICENSES.md）
+genryu-font-master/
+source-han-serif-master/
+references/
+papertexture/
